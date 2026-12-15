@@ -27,6 +27,13 @@ header a{color:#d6f2f6;font-weight:600;white-space:nowrap}
 .pin span{font:700 13px Archivo,sans-serif;color:#fff;text-shadow:0 1px 3px #000,0 0 6px #000;white-space:nowrap}
 .pin.home i{width:22px;height:22px}
 .pin.home span{font-size:15px}
+.pin.small i{width:12px;height:12px;border-width:2px}
+.pin.small span{font-size:12px;font-weight:600}
+.legend{position:absolute;left:12px;top:12px;background:#ffffffee;border-radius:10px;padding:8px 12px;font-size:13px;line-height:1.6;z-index:2;box-shadow:0 2px 8px #0003}
+.legend b{display:block;font-size:13px;color:#0a4f6e}
+.legend i{display:inline-block;width:18px;height:0;border-top:3px dashed;vertical-align:middle;margin-right:6px}
+.legend s{display:inline-block;width:14px;height:10px;vertical-align:middle;margin-right:6px;text-decoration:none}
+@media(max-width:600px){.legend{display:none}}
 .plane{width:34px;height:34px;pointer-events:none}
 .card{position:absolute;left:12px;bottom:28px;width:min(360px,calc(100% - 24px));background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 8px 28px #0006;z-index:3}
 .card img{display:block;width:100%;height:170px;object-fit:cover;background:#d9eef2}
@@ -45,6 +52,7 @@ header a{color:#d6f2f6;font-weight:600;white-space:nowrap}
 <header><h1>Cabo Pulmo trip: 3D map</h1><a href="./">Back to the Trip Hub</a></header>
 <div class="chips" id="chips"></div>
 <div id="map"><div class="load" id="load">Loading the 3D map…</div>
+<div class="legend"><b>Key</b><span><i style="color:#fff"></i>Airport to Cabo Pulmo</span><br><span><i style="color:#5ee08a"></i>Waterfall trip (Day 4)</span><br><span><i style="color:#ffd166"></i>Town night (Day 4)</span><br><span><s style="background:#ff8fb166;border:1.5px solid #ff8fb1"></s>Coral reef</span><br><span><s style="border:2px dashed #fff"></s>National park (approx.)</span></div>
 <div class="hint">Drag to move. Right-click drag (or two fingers) to tilt and spin. Scroll or pinch to zoom.</div>
 <div class="card" id="card" hidden><button class="x" id="cx" aria-label="Close">×</button><img id="cimg" alt=""><div class="in"><h2 id="ct"></h2><p id="cd"></p><small id="cc"></small></div></div>
 </div>
@@ -61,30 +69,50 @@ const places=[
  {id:'falls',n:'Waterfall',ll:[-109.800,23.400],c:'#2f8f4e',z:12.5,d:'Day 4, 7:30am to noon: a short hike to a palm-lined pool under the falls in the Sierra de la Laguna foothills. Location approximate.',img:null},
  {id:'sjd',n:'Los Cabos Airport (SJD)',ll:[-109.721,23.152],c:'#1b7ea8',z:13,d:'We land here on Day 1 and fly home on Day 7. About 2 hours by van to Cabo Pulmo.',img:'Los Cabos International Airport.JPG',by:'Brian Dell, public domain'},
  {id:'sanjose',n:'San José del Cabo',ll:[-109.697,23.062],c:'#1b7ea8',z:13.5,d:'Historic town with the nearest hospitals, about 1.5–2 hours from Cabo Pulmo.',img:'Plaza Central (50791847443).jpg',by:'Sharon Hahn Darlin, CC BY 2.0'},
+ {id:'reef',n:'Coral reef',ll:[-109.412,23.430],c:'#ff8fb1',small:1,z:14.5,d:'The living coral reef: ridges of hard coral running out from the shore. This is where the fish came back. Area shown is approximate.',img:'Cabo Pulmo - Lever de Soleil sur la mer - 1.jpg',by:'Peter P., CC BY-SA 4.0'},
+ {id:'count1',n:'Fish count site 1',ll:[-109.409,23.447],c:'#ffd166',small:1,z:15,d:'First survey site (approximate). Days 3 and 5, 7–9am: count and photograph fish from the boat, then snorkel (if approved).',img:null},
+ {id:'count2',n:'Fish count site 2',ll:[-109.410,23.418],c:'#ffd166',small:1,z:15,d:'Second survey site (approximate). Same time both days so our counts can be compared.',img:null},
+ {id:'arbolitos',n:'Los Arbolitos beach',ll:[-109.414,23.410],c:'#9fdbe6',small:1,z:15,d:'Calm beach south of the village (location approximate). Beach snorkeling on Days 2 and 6 (if approved), or swim and beach time.',img:null},
+ {id:'frailes',n:'Los Frailes',ll:[-109.428,23.380],c:'#9fdbe6',small:1,z:14,d:'Bay at the south end of the park, known for calm water and sea life. Location approximate.',img:null},
+ {id:'surf',n:'Surf beach (Costa Azul)',ll:[-109.675,23.045],c:'#9fdbe6',small:1,z:14.5,d:'Beginner-friendly surf area near San José del Cabo (to confirm with the surf school). Day 4 surf lesson, if approved.',img:null},
  {id:'csl',n:'Cabo San Lucas',ll:[-109.897,22.878],c:'#1b7ea8',z:13.5,d:'The famous "Cabo" and its rock arch, about 2 hours from Cabo Pulmo. Not on our plan.',img:'El Arco, Cabo San Lucas, México, 2024-12-22, DD 03.jpg',by:'Diego Delso, CC BY-SA 4.0'}
 ];
 const route=[[-109.721,23.152],[-109.715,23.30],[-109.727,23.473],[-109.66,23.55],[-109.586,23.594],[-109.50,23.52],[-109.425,23.441]];
 const overview={center:[-109.66,23.27],zoom:8.6,pitch:55,bearing:-15};
-const style={version:8,glyphs:'https://demotiles.maplibre.org/font/{fontstack}/{range}.pbf',
+const style={version:8,glyphs:'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf',
  sources:{
-  sat:{type:'raster',tiles:['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],tileSize:256,maxzoom:18,attribution:'Imagery © Esri, Maxar, Earthstar Geographics'},
-  ref:{type:'raster',tiles:['https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}'],tileSize:256,maxzoom:18},
-  dem:{type:'raster-dem',tiles:['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'],encoding:'terrarium',tileSize:256,maxzoom:13,attribution:'Terrain: Mapzen / AWS Terrain Tiles'}
+  sat:{type:'raster',tiles:['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],tileSize:256,maxzoom:19,attribution:'Imagery © Esri, Maxar, Earthstar Geographics'},
+  dem:{type:'raster-dem',tiles:['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'],encoding:'terrarium',tileSize:256,maxzoom:14,attribution:'Terrain: Mapzen / AWS Terrain Tiles'},
+  omt:{type:'vector',url:'https://tiles.openfreemap.org/planet',attribution:'© OpenMapTiles © OpenStreetMap contributors'}
  },
- layers:[{id:'sat',type:'raster',source:'sat'},{id:'shade',type:'hillshade',source:'dem',paint:{'hillshade-exaggeration':.25,'hillshade-shadow-color':'#000'}},{id:'ref',type:'raster',source:'ref',paint:{'raster-opacity':.85}}],
- terrain:{source:'dem',exaggeration:1.6},
+ layers:[
+  {id:'sat',type:'raster',source:'sat'},
+  {id:'shade',type:'hillshade',source:'dem',paint:{'hillshade-exaggeration':.3,'hillshade-shadow-color':'#000'}},
+  {id:'roads-major',type:'line',source:'omt','source-layer':'transportation',filter:['in','class','motorway','trunk','primary','secondary'],paint:{'line-color':'#ffd166','line-width':['interpolate',['linear'],['zoom'],8,1,14,4],'line-opacity':.9}},
+  {id:'roads-minor',type:'line',source:'omt','source-layer':'transportation',minzoom:11,filter:['in','class','tertiary','minor','service','track'],paint:{'line-color':'#ffffff','line-width':['interpolate',['linear'],['zoom'],11,.5,16,2.5],'line-opacity':.7}},
+  {id:'road-names',type:'symbol',source:'omt','source-layer':'transportation_name',minzoom:11,layout:{'symbol-placement':'line','text-field':['coalesce',['get','name_en'],['get','name']],'text-font':['Noto Sans Regular'],'text-size':12},paint:{'text-color':'#fff','text-halo-color':'#000','text-halo-width':1.5}},
+  {id:'water-names',type:'symbol',source:'omt','source-layer':'water_name',layout:{'text-field':['coalesce',['get','name_en'],['get','name']],'text-font':['Noto Sans Italic'],'text-size':14,'text-letter-spacing':.1},paint:{'text-color':'#cfeffa','text-halo-color':'#06364a','text-halo-width':1.5}},
+  {id:'pois',type:'symbol',source:'omt','source-layer':'poi',minzoom:13.5,filter:['<=','rank',20],layout:{'text-field':['coalesce',['get','name_en'],['get','name']],'text-font':['Noto Sans Regular'],'text-size':12,'text-offset':[0,.8],'text-anchor':'top','text-optional':true},paint:{'text-color':'#fff','text-halo-color':'#000','text-halo-width':1.5}},
+  {id:'places-small',type:'symbol',source:'omt','source-layer':'place',filter:['in','class','village','hamlet','suburb','neighbourhood'],minzoom:10,layout:{'text-field':['coalesce',['get','name_en'],['get','name']],'text-font':['Noto Sans Regular'],'text-size':12},paint:{'text-color':'#fff','text-halo-color':'#000','text-halo-width':1.5}}
+ ],
+ terrain:{source:'dem',exaggeration:1.7},
  sky:{'sky-color':'#7fb8d8','horizon-color':'#d8ecf5','fog-color':'#d8ecf5','sky-horizon-blend':.6,'horizon-fog-blend':.6,'fog-ground-blend':.4}
 };
 const map=new maplibregl.Map({container:'map',style,...overview,maxPitch:80,attributionControl:{compact:true}});
 map.addControl(new maplibregl.NavigationControl({visualizePitch:true}),'top-right');
 map.on('load',()=>{
  document.getElementById('load').remove();
- map.addSource('route',{type:'geojson',data:{type:'Feature',geometry:{type:'LineString',coordinates:route}}});
- map.addLayer({id:'route',type:'line',source:'route',paint:{'line-color':'#fff','line-width':3,'line-dasharray':[2,1.5]}});
+ const line=(id,coords,color,w)=>{map.addSource(id,{type:'geojson',data:{type:'Feature',geometry:{type:'LineString',coordinates:coords}}});map.addLayer({id,type:'line',source:id,layout:{'line-cap':'round'},paint:{'line-color':color,'line-width':w,'line-dasharray':[2,1.5]}});};
+ const poly=(id,coords,fill,op,outline,dash)=>{map.addSource(id,{type:'geojson',data:{type:'Feature',geometry:{type:'Polygon',coordinates:[coords]}}});if(fill)map.addLayer({id:id+'-f',type:'fill',source:id,paint:{'fill-color':fill,'fill-opacity':op}});map.addLayer({id:id+'-l',type:'line',source:id,paint:{'line-color':outline,'line-width':2,...(dash?{'line-dasharray':[3,2]}:{})}});};
+ poly('park',[[-109.432,23.505],[-109.370,23.505],[-109.360,23.370],[-109.430,23.365],[-109.423,23.420],[-109.427,23.460],[-109.432,23.505]],null,0,'#ffffff',1);
+ poly('reefa',[[-109.418,23.455],[-109.404,23.455],[-109.402,23.415],[-109.412,23.405],[-109.417,23.420],[-109.420,23.440],[-109.418,23.455]],'#ff8fb1',.35,'#ff8fb1',0);
+ line('route',route,'#ffffff',3);
+ line('falls-route',[[-109.425,23.441],[-109.50,23.52],[-109.586,23.594],[-109.66,23.55],[-109.727,23.473],[-109.80,23.40]],'#5ee08a',3);
+ line('town-route',[[-109.425,23.441],[-109.50,23.52],[-109.586,23.594],[-109.645,23.640],[-109.700,23.683]],'#ffd166',3);
 });
 map.on('error',e=>{const l=document.getElementById('load');if(l)l.textContent='Some map pieces did not load. Try refreshing.';});
 for(const p of places){
- const el=document.createElement('div');el.className='pin'+(p.home?' home':'');
+ const el=document.createElement('div');el.className='pin'+(p.home?' home':'')+(p.small?' small':'');
  el.innerHTML=`<i style="background:${p.c}"></i><span></span>`;el.querySelector('span').textContent=p.n;
  el.addEventListener('click',e=>{e.stopPropagation();fly(p.id);});
  new maplibregl.Marker({element:el,anchor:'left'}).setLngLat(p.ll).addTo(map);
