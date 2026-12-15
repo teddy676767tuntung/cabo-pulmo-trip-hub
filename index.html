@@ -335,15 +335,16 @@ th{font-size:14px;color:var(--mute);font-weight:600}
 <div class="kpis">
 <div><b>$30,000</b>cap for the trip</div>
 <div><b>$5,000</b>cap per student</div>
-<div><b id="klo"></b>rough low estimate</div>
-<div><b id="khi"></b>rough high estimate</div>
+<div><b id="ktot"></b>our estimate</div>
+<div><b id="kper"></b>per student</div>
+<div><b id="kleft"></b>left under the cap</div>
 </div>
-<div class="meter" role="img" aria-label="Estimated cost compared with the cap"><div class="hi" id="mhi"></div><div class="lo" id="mlo"></div></div>
-<div class="mlab"><span>Dark: low estimate. Light: high estimate. Full bar: $30,000 cap.</span><span>Adults' costs split among the 6 students</span></div>
-<p class="note" style="margin-top:14px">"Estimate" lines are rough guesses. "Real price" lines come from a real listing. Every line gets a real price and a source link in the <a href="https://github.com/teddy676767tuntung/cabo-pulmo-trip-hub/blob/main/budget.csv">full budget table</a> before pitch day. If snorkeling and surfing are not approved, that money pays for the backup activities.</p>
+<div class="meter" role="img" aria-label="Estimated cost compared with the cap"><div class="lo" id="mlo"></div></div>
+<div class="mlab"><span>Filled: our estimate. Full bar: $30,000 cap.</span><span>Adults' costs split among the 6 students</span></div>
+<p class="note" style="margin-top:14px">"Estimate" lines are our best guess, to be replaced with real quotes. "Real price" lines come from a real listing. Every line gets a real price and a source link in the <a href="https://github.com/teddy676767tuntung/cabo-pulmo-trip-hub/blob/main/budget.csv">full budget table</a> before pitch day. If snorkeling and surfing are not approved, that money pays for the backup activities.</p>
 <div class="scroll" style="margin-top:12px">
 <table class="stack">
-<thead><tr><th>Item</th><th>For</th><th class="num">Low</th><th class="num">High</th><th>Price</th></tr></thead>
+<thead><tr><th>Item</th><th>Math</th><th class="num">Cost</th><th>Price</th></tr></thead>
 <tbody id="brows"></tbody>
 </table>
 </div>
@@ -461,34 +462,33 @@ const sl=(k,v)=>`<div class="slot"><b>${k}</b>${v?v:'<span class="open">Open: pi
 document.getElementById('days').innerHTML=days.map(x=>`<div class="day${x.f?' fish':''}"><div class="d">${x.d}<small>${x.t}</small></div><div class="slots">${sl('Morning',x.m)}${sl('Midday, noon–4pm',x.a)}${sl('Late afternoon, 4–7pm',x.l)}${sl('Night',x.n)}</div></div>`).join('');
 
 const budget=[
- ['Van to LAX and back','2 trips',400,800,0],
- ['Flights to Los Cabos, round trip','10 people',3500,6000,0],
- ['Checked bags','10 people',600,1000,0],
- ['Rental van, insurance, gas','7 days',1000,1500,0],
- ['Cabo Pulmo Beach Resort','5 rooms x 6 nights at $82',2460,2460,1],
- ['Food: lunch and dinner (breakfast comes with the hotel)','10 people, 7 days',2100,3150,0],
- ['Fish-count + snorkel boat rides','2 trips',600,1200,0],
- ['Snorkel gear rental (if approved)','10 people',200,400,0],
- ['Surf lesson (if approved)','6 students',480,720,0],
- ['Kayak and paddleboard rental','10 people',200,400,0],
- ['Waterfall trip near Santiago','10 people',200,600,0],
- ['National park wristband or fee','10 people',100,300,0],
- ['Local guide','3 days',450,900,0],
- ['Lifeguard for water time','4 days',800,1600,0],
- ['Medical Lead (EMT or nurse)','7 days',2100,4200,0],
- ['Travel insurance','10 people',500,1000,0]
+ ['Van to LAX and back','2 trips',600,0],
+ ['Flights to Los Cabos, round trip','10 x $480',4800,0],
+ ['Checked bags','10 x $80',800,0],
+ ['Rental van, insurance, gas','7 days',1250,0],
+ ['Cabo Pulmo Beach Resort','30 room-nights x $82',2460,1],
+ ['Lunch and dinner (breakfast comes with the hotel)','10 people x 7 days x $38',2660,0],
+ ['Fish-count + snorkel boat rides','2 x $450',900,0],
+ ['Snorkel gear rental (if approved)','10 x $30',300,0],
+ ['Surf lesson (if approved)','6 x $100',600,0],
+ ['Kayak and paddleboard rental','10 x $30',300,0],
+ ['Waterfall trip near Santiago','10 x $40',400,0],
+ ['National park wristband or fee','10 x $20',200,0],
+ ['Local guide','3 days x $225',675,0],
+ ['Lifeguard for water time','4 days x $300',1200,0],
+ ['Medical Lead (EMT or nurse)','7 days x $450',3150,0],
+ ['Travel insurance','10 x $75',750,0]
 ];
-let lo=budget.reduce((s,r)=>s+r[2],0),hi=budget.reduce((s,r)=>s+r[3],0);
-const blo=Math.round(lo*.1/50)*50,bhi=Math.round(hi*.1/50)*50;
-budget.push(['Backup money (10%)','for surprises',blo,bhi,0]);
-lo+=blo;hi+=bhi;
+let tot=budget.reduce((s,r)=>s+r[2],0);
+const bk=Math.round(tot*.1);
+budget.push(['Backup money (10%)','for surprises',bk,0]);
+tot+=bk;
 const $=n=>'$'+n.toLocaleString('en-US');
-const per=n=>$(Math.round(n/6/10)*10);
-document.getElementById('brows').innerHTML=budget.map(r=>`<tr><td data-l="Item">${r[0]}</td><td data-l="For">${r[1]}</td><td class="num" data-l="Low">${$(r[2])}</td><td class="num" data-l="High">${$(r[3])}</td><td data-l="Price">${r[4]?'<span class="tag c">Real price</span>':'<span class="tag">Estimate</span>'}</td></tr>`).join('')+`<tr><td data-l=""><b>Total</b></td><td data-l=""></td><td class="num" data-l="Low"><b>${$(lo)}</b></td><td class="num" data-l="High"><b>${$(hi)}</b></td><td data-l=""></td></tr><tr><td data-l=""><b>Per student</b></td><td data-l="">6 students</td><td class="num" data-l="Low"><b>${per(lo)}</b></td><td class="num" data-l="High"><b>${per(hi)}</b></td><td data-l=""></td></tr>`;
-document.getElementById('klo').textContent=$(lo);
-document.getElementById('khi').textContent=$(hi);
-document.getElementById('mlo').style.width=(lo/30000*100)+'%';
-document.getElementById('mhi').style.width=(hi/30000*100)+'%';
+document.getElementById('brows').innerHTML=budget.map(r=>`<tr><td data-l="Item">${r[0]}</td><td data-l="Math">${r[1]}</td><td class="num" data-l="Cost">${$(r[2])}</td><td data-l="Price">${r[3]?'<span class="tag c">Real price</span>':'<span class="tag">Estimate</span>'}</td></tr>`).join('')+`<tr><td data-l=""><b>Total</b></td><td data-l=""></td><td class="num" data-l="Cost"><b>${$(tot)}</b></td><td data-l=""></td></tr><tr><td data-l=""><b>Per student</b></td><td data-l="">6 students</td><td class="num" data-l="Cost"><b>${$(Math.round(tot/6))}</b></td><td data-l=""></td></tr>`;
+document.getElementById('ktot').textContent=$(tot);
+document.getElementById('kper').textContent=$(Math.round(tot/6));
+document.getElementById('kleft').textContent=$(30000-tot);
+document.getElementById('mlo').style.width=(tot/30000*100)+'%';
 
 const risks=[
  ['Heat illness or sunburn','Likely','Serious','Schedule hard activity before 10am or after 4–5pm, shade at midday, water checks every 2 hrs, Medical Lead on site'],
