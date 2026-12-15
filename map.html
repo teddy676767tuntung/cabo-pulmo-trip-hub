@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cabo Pulmo 3D Map</title>
+<meta name="claude:search" content="An interactive 3D satellite map of the southern tip of Baja California Sur for a student trip. Tap a place to fly there and see photos and what the group does there; tilt, spin and zoom like a globe app.">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">
+<style>
+/* VOICE everyday travel tool. IDEA a flight-tracker globe: satellite terrain you fly across.
+   PICTURE the 3D map fills the screen. COLOUR deep reef blue #0a4f6e, coral #e8462a, white panels.
+   TYPE Archivo. LAYOUT top bar, chips row, full-screen map, card bottom-left; phone: same, card full width */
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{font:16px/1.45 Archivo,system-ui,sans-serif;color:#0c2430;background:#0a4f6e;display:flex;flex-direction:column;overflow:hidden}
+header{background:#0a4f6e;color:#fff;padding:10px max(3vw,14px);display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
+header h1{font-size:clamp(20px,3vw,28px);margin:0;letter-spacing:-.02em;line-height:1.1}
+header a{color:#d6f2f6;font-weight:600;white-space:nowrap}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:0 max(3vw,14px) 10px;background:#0a4f6e;scrollbar-width:thin}
+.chips button{flex:none;font:600 14px Archivo,system-ui,sans-serif;min-height:40px;padding:8px 14px;border-radius:99px;border:1.5px solid #9fdbe6;background:transparent;color:#fff;cursor:pointer}
+.chips button[aria-pressed=true]{background:#fff;color:#0a4f6e;border-color:#fff}
+.chips button:focus-visible{outline:3px solid #ff7a5e;outline-offset:2px}
+#map{flex:1;position:relative}
+.pin{display:flex;align-items:center;gap:6px;cursor:pointer;transform:translateY(-50%)}
+.pin i{width:16px;height:16px;border-radius:50%;border:3px solid #fff;box-shadow:0 1px 4px #0008;flex:none}
+.pin span{font:700 13px Archivo,sans-serif;color:#fff;text-shadow:0 1px 3px #000,0 0 6px #000;white-space:nowrap}
+.pin.home i{width:22px;height:22px}
+.pin.home span{font-size:15px}
+.plane{width:34px;height:34px;pointer-events:none}
+.card{position:absolute;left:12px;bottom:28px;width:min(360px,calc(100% - 24px));background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 8px 28px #0006;z-index:3}
+.card img{display:block;width:100%;height:170px;object-fit:cover;background:#d9eef2}
+.card .in{padding:12px 14px}
+.card h2{margin:0 0 4px;font-size:20px;color:#0a4f6e;letter-spacing:-.01em}
+.card p{margin:0 0 6px}
+.card small{display:block;color:#4a6470;font-size:12px}
+.card small a{color:#4a6470}
+.card .x{position:absolute;top:8px;right:8px;width:36px;height:36px;border-radius:50%;border:0;background:#000a;color:#fff;font-size:20px;cursor:pointer}
+.hint{position:absolute;right:12px;bottom:28px;background:#0a4f6ee6;color:#fff;font-size:13px;padding:8px 12px;border-radius:8px;max-width:240px;z-index:2}
+@media(max-width:600px){.hint{display:none}.card img{height:130px}}
+.load{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-weight:600;z-index:1}
+</style>
+</head>
+<body>
+<header><h1>Cabo Pulmo trip: 3D map</h1><a href="./">Back to the Trip Hub</a></header>
+<div class="chips" id="chips"></div>
+<div id="map"><div class="load" id="load">Loading the 3D map…</div>
+<div class="hint">Drag to move. Right-click drag (or two fingers) to tilt and spin. Scroll or pinch to zoom.</div>
+<div class="card" id="card" hidden><button class="x" id="cx" aria-label="Close">×</button><img id="cimg" alt=""><div class="in"><h2 id="ct"></h2><p id="cd"></p><small id="cc"></small></div></div>
+</div>
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script>
+{
+const F=n=>'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(n)+'?width=700';
+const C=n=>'https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(n.replace(/ /g,'_'));
+const places=[
+ {id:'pulmo',n:'Cabo Pulmo',ll:[-109.425,23.441],home:1,c:'#e8462a',z:13.5,d:'Home base for all 6 nights: the reef, the beach and our hotel. Fish counts and snorkeling on Days 3 and 5.',img:'Cabo Pulmo.jpg',by:"John Markos O'Neill, CC BY-SA 2.0"},
+ {id:'ribera',n:'La Ribera',ll:[-109.586,23.594],c:'#1b7ea8',z:13,d:'Small town about 30–40 min away. Snack stop on Day 1, and a choice for tacos in town on Day 4.',img:'La Ribera Cabo del Este, Baja California Sur, México.jpg',by:'Alexis Doine, CC0'},
+ {id:'barriles',n:'Los Barriles',ll:[-109.700,23.683],c:'#1b7ea8',z:13,d:'Bigger beach town about 1 hour away, with more shops and restaurants. The other choice for town night.',img:'Playa Los Barriles.jpg',by:'Zach Dischner, CC BY 2.0'},
+ {id:'santiago',n:'Santiago',ll:[-109.727,23.473],c:'#1b7ea8',z:13,d:'Old ranch town in the mountain foothills, on the way to the waterfall on Day 4.',img:'Santiago - Mission Santiago de Los Coras - 1.jpg',by:'Peter P., CC BY-SA 4.0'},
+ {id:'falls',n:'Waterfall',ll:[-109.800,23.400],c:'#2f8f4e',z:12.5,d:'Day 4, 7:30am to noon: a short hike to a palm-lined pool under the falls in the Sierra de la Laguna foothills. Location approximate.',img:null},
+ {id:'sjd',n:'Los Cabos Airport (SJD)',ll:[-109.721,23.152],c:'#1b7ea8',z:13,d:'We land here on Day 1 and fly home on Day 7. About 2 hours by van to Cabo Pulmo.',img:'Los Cabos International Airport.JPG',by:'Brian Dell, public domain'},
+ {id:'sanjose',n:'San José del Cabo',ll:[-109.697,23.062],c:'#1b7ea8',z:13.5,d:'Historic town with the nearest hospitals, about 1.5–2 hours from Cabo Pulmo.',img:'Plaza Central (50791847443).jpg',by:'Sharon Hahn Darlin, CC BY 2.0'},
+ {id:'csl',n:'Cabo San Lucas',ll:[-109.897,22.878],c:'#1b7ea8',z:13.5,d:'The famous "Cabo" and its rock arch, about 2 hours from Cabo Pulmo. Not on our plan.',img:'El Arco, Cabo San Lucas, México, 2024-12-22, DD 03.jpg',by:'Diego Delso, CC BY-SA 4.0'}
+];
+const route=[[-109.721,23.152],[-109.715,23.30],[-109.727,23.473],[-109.66,23.55],[-109.586,23.594],[-109.50,23.52],[-109.425,23.441]];
+const overview={center:[-109.66,23.27],zoom:8.6,pitch:55,bearing:-15};
+const style={version:8,glyphs:'https://demotiles.maplibre.org/font/{fontstack}/{range}.pbf',
+ sources:{
+  sat:{type:'raster',tiles:['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],tileSize:256,maxzoom:18,attribution:'Imagery © Esri, Maxar, Earthstar Geographics'},
+  ref:{type:'raster',tiles:['https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}'],tileSize:256,maxzoom:18},
+  dem:{type:'raster-dem',tiles:['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'],encoding:'terrarium',tileSize:256,maxzoom:13,attribution:'Terrain: Mapzen / AWS Terrain Tiles'}
+ },
+ layers:[{id:'sat',type:'raster',source:'sat'},{id:'shade',type:'hillshade',source:'dem',paint:{'hillshade-exaggeration':.25,'hillshade-shadow-color':'#000'}},{id:'ref',type:'raster',source:'ref',paint:{'raster-opacity':.85}}],
+ terrain:{source:'dem',exaggeration:1.6},
+ sky:{'sky-color':'#7fb8d8','horizon-color':'#d8ecf5','fog-color':'#d8ecf5','sky-horizon-blend':.6,'horizon-fog-blend':.6,'fog-ground-blend':.4}
+};
+const map=new maplibregl.Map({container:'map',style,...overview,maxPitch:80,attributionControl:{compact:true}});
+map.addControl(new maplibregl.NavigationControl({visualizePitch:true}),'top-right');
+map.on('load',()=>{
+ document.getElementById('load').remove();
+ map.addSource('route',{type:'geojson',data:{type:'Feature',geometry:{type:'LineString',coordinates:route}}});
+ map.addLayer({id:'route',type:'line',source:'route',paint:{'line-color':'#fff','line-width':3,'line-dasharray':[2,1.5]}});
+});
+map.on('error',e=>{const l=document.getElementById('load');if(l)l.textContent='Some map pieces did not load. Try refreshing.';});
+for(const p of places){
+ const el=document.createElement('div');el.className='pin'+(p.home?' home':'');
+ el.innerHTML=`<i style="background:${p.c}"></i><span></span>`;el.querySelector('span').textContent=p.n;
+ el.addEventListener('click',e=>{e.stopPropagation();fly(p.id);});
+ new maplibregl.Marker({element:el,anchor:'left'}).setLngLat(p.ll).addTo(map);
+}
+const pel=document.createElement('div');pel.className='plane';pel.hidden=true;
+pel.innerHTML='<svg viewBox="-17 -17 34 34" width="34" height="34"><path d="M0-15 L3-4 L15 3 L15 6 L3 2 L2 11 L6 14 L6 16 L0 14 L-6 16 L-6 14 L-2 11 L-3 2 L-15 6 L-15 3 L-3-4Z" fill="#e8462a" stroke="#fff" stroke-width="1.5"/></svg>';
+const plane=new maplibregl.Marker({element:pel,rotationAlignment:'map'}).setLngLat(places[0].ll).addTo(map);
+let cur='pulmo',raf=null;
+const card=document.getElementById('card');
+const show=p=>{
+ document.getElementById('ct').textContent=p.n;document.getElementById('cd').textContent=p.d;
+ const im=document.getElementById('cimg'),cc=document.getElementById('cc');
+ if(p.img){im.hidden=false;im.src=F(p.img);im.alt='Photo of '+p.n;cc.innerHTML='';const a=document.createElement('a');a.href=C(p.img);a.textContent='Photo: '+p.by+', Wikimedia Commons';cc.appendChild(a);}
+ else{im.hidden=true;im.removeAttribute('src');cc.textContent='No free photo found yet.';}
+ card.hidden=false;
+};
+document.getElementById('cx').onclick=()=>{card.hidden=true;};
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fly=id=>{
+ document.querySelectorAll('#chips button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.id===id)));
+ card.hidden=true;if(raf)cancelAnimationFrame(raf);
+ if(id==='all'){map.flyTo({...overview,duration:still?0:2500,essential:true});return;}
+ const p=places.find(q=>q.id===id),from=places.find(q=>q.id===cur)||places[0];
+ const dur=still?0:3500;
+ map.flyTo({center:p.ll,zoom:p.z,pitch:65,bearing:(Math.atan2(p.ll[0]-from.ll[0],p.ll[1]-from.ll[1])*180/Math.PI)||-20,duration:dur,curve:1.6,essential:true});
+ if(dur&&from.id!==p.id){
+  const rot=Math.atan2(p.ll[0]-from.ll[0],p.ll[1]-from.ll[1])*180/Math.PI;
+  pel.hidden=false;plane.setRotation(rot);const t0=performance.now();
+  const step=now=>{const t=Math.min(1,(now-t0)/dur),e=t<.5?2*t*t:1-((-2*t+2)**2)/2;
+   plane.setLngLat([from.ll[0]+(p.ll[0]-from.ll[0])*e,from.ll[1]+(p.ll[1]-from.ll[1])*e]);
+   if(t<1)raf=requestAnimationFrame(step);else{pel.hidden=true;}};
+  raf=requestAnimationFrame(step);
+ }
+ cur=p.id;
+ map.once('moveend',()=>show(p));
+};
+const chips=document.getElementById('chips');
+chips.innerHTML=[{id:'all',n:'Whole area'}].concat(places).map(p=>`<button type="button" data-id="${p.id}" aria-pressed="${p.id==='all'}">${p.n}</button>`).join('');
+chips.addEventListener('click',e=>{const b=e.target.closest('button');if(b)fly(b.dataset.id);});
+}
+</script>
+</body>
+</html>
