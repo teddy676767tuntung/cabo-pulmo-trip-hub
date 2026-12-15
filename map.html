@@ -29,8 +29,8 @@ header a{color:#d6f2f6;font-weight:600;white-space:nowrap}
 .pin.home span{font-size:15px}
 .pin.small i{width:12px;height:12px;border-width:2px}
 .pin.small span{font-size:12px;font-weight:600}
-.legend{position:absolute;left:12px;top:12px;background:#ffffffee;border-radius:10px;padding:8px 12px;font-size:13px;line-height:1.6;z-index:2;box-shadow:0 2px 8px #0003}
-.legend b{display:block;font-size:13px;color:#0a4f6e}
+.legend{position:absolute;left:12px;top:12px;background:#0a4f6eee;color:#fff;border-radius:10px;padding:8px 12px;font-size:13px;line-height:1.6;z-index:2;box-shadow:0 2px 8px #0003}
+.legend b{display:block;font-size:13px;color:#fff}
 .legend i{display:inline-block;width:18px;height:0;border-top:3px dashed;vertical-align:middle;margin-right:6px}
 .legend s{display:inline-block;width:14px;height:10px;vertical-align:middle;margin-right:6px;text-decoration:none}
 @media(max-width:600px){.legend{display:none}}
@@ -69,7 +69,7 @@ const places=[
  {id:'falls',n:'Waterfall',ll:[-109.800,23.400],c:'#2f8f4e',z:12.5,d:'Day 4, 7:30am to noon: a short hike to a palm-lined pool under the falls in the Sierra de la Laguna foothills. Location approximate.',img:null},
  {id:'sjd',n:'Los Cabos Airport (SJD)',ll:[-109.721,23.152],c:'#1b7ea8',z:13,d:'We land here on Day 1 and fly home on Day 7. About 2 hours by van to Cabo Pulmo.',img:'Los Cabos International Airport.JPG',by:'Brian Dell, public domain'},
  {id:'sanjose',n:'San José del Cabo',ll:[-109.697,23.062],c:'#1b7ea8',z:13.5,d:'Historic town with the nearest hospitals, about 1.5–2 hours from Cabo Pulmo.',img:'Plaza Central (50791847443).jpg',by:'Sharon Hahn Darlin, CC BY 2.0'},
- {id:'reef',n:'Coral reef',ll:[-109.412,23.430],c:'#ff8fb1',small:1,z:14.5,d:'The living coral reef: ridges of hard coral running out from the shore. This is where the fish came back. Area shown is approximate.',img:'Cabo Pulmo - Lever de Soleil sur la mer - 1.jpg',by:'Peter P., CC BY-SA 4.0'},
+ {id:'reef',n:'Coral reef',ll:[-109.412,23.430],c:'#ff8fb1',small:1,z:14.5,d:'The living coral reef: ridges of hard coral running out from the shore. This is where the fish came back. Area shown is approximate.',img:null},
  {id:'count1',n:'Fish count site 1',ll:[-109.409,23.447],c:'#ffd166',small:1,z:15,d:'First survey site (approximate). Days 3 and 5, 7–9am: count and photograph fish from the boat, then snorkel (if approved).',img:null},
  {id:'count2',n:'Fish count site 2',ll:[-109.410,23.418],c:'#ffd166',small:1,z:15,d:'Second survey site (approximate). Same time both days so our counts can be compared.',img:null},
  {id:'arbolitos',n:'Los Arbolitos beach',ll:[-109.414,23.410],c:'#9fdbe6',small:1,z:15,d:'Calm beach south of the village (location approximate). Beach snorkeling on Days 2 and 6 (if approved), or swim and beach time.',img:null},
@@ -105,7 +105,7 @@ map.on('load',()=>{
  const line=(id,coords,color,w)=>{map.addSource(id,{type:'geojson',data:{type:'Feature',geometry:{type:'LineString',coordinates:coords}}});map.addLayer({id,type:'line',source:id,layout:{'line-cap':'round'},paint:{'line-color':color,'line-width':w,'line-dasharray':[2,1.5]}});};
  const poly=(id,coords,fill,op,outline,dash)=>{map.addSource(id,{type:'geojson',data:{type:'Feature',geometry:{type:'Polygon',coordinates:[coords]}}});if(fill)map.addLayer({id:id+'-f',type:'fill',source:id,paint:{'fill-color':fill,'fill-opacity':op}});map.addLayer({id:id+'-l',type:'line',source:id,paint:{'line-color':outline,'line-width':2,...(dash?{'line-dasharray':[3,2]}:{})}});};
  poly('park',[[-109.432,23.505],[-109.370,23.505],[-109.360,23.370],[-109.430,23.365],[-109.423,23.420],[-109.427,23.460],[-109.432,23.505]],null,0,'#ffffff',1);
- poly('reefa',[[-109.418,23.455],[-109.404,23.455],[-109.402,23.415],[-109.412,23.405],[-109.417,23.420],[-109.420,23.440],[-109.418,23.455]],'#ff8fb1',.35,'#ff8fb1',0);
+ poly('reefa',[[-109.418,23.455],[-109.404,23.455],[-109.402,23.415],[-109.412,23.405],[-109.417,23.420],[-109.420,23.440],[-109.418,23.455]],'#ff8fb1',.18,'#ff8fb1',0);
  line('route',route,'#ffffff',3);
  line('falls-route',[[-109.425,23.441],[-109.50,23.52],[-109.586,23.594],[-109.66,23.55],[-109.727,23.473],[-109.80,23.40]],'#5ee08a',3);
  line('town-route',[[-109.425,23.441],[-109.50,23.52],[-109.586,23.594],[-109.645,23.640],[-109.700,23.683]],'#ffd166',3);
@@ -137,7 +137,7 @@ const fly=id=>{
  if(id==='all'){map.flyTo({...overview,duration:still?0:2500,essential:true});return;}
  const p=places.find(q=>q.id===id),from=places.find(q=>q.id===cur)||places[0];
  const dur=still?0:3500;
- map.flyTo({center:p.ll,zoom:p.z,pitch:65,bearing:(Math.atan2(p.ll[0]-from.ll[0],p.ll[1]-from.ll[1])*180/Math.PI)||-20,duration:dur,curve:1.6,essential:true});
+ map.flyTo({center:p.ll,zoom:p.small?Math.min(p.z,13.8):p.z,pitch:p.small?55:65,bearing:p.ll[0]>-109.5?-75:((Math.atan2(p.ll[0]-from.ll[0],p.ll[1]-from.ll[1])*180/Math.PI)||-20),duration:dur,curve:1.6,essential:true});
  if(dur&&from.id!==p.id){
   const rot=Math.atan2(p.ll[0]-from.ll[0],p.ll[1]-from.ll[1])*180/Math.PI;
   pel.hidden=false;plane.setRotation(rot);const t0=performance.now();
