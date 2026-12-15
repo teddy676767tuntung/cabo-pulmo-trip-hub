@@ -1,0 +1,21 @@
+Item,Qty,Unit,Real price each ($),Estimate low ($),Estimate high ($),Source,Notes
+Van to LAX and back (from Santa Barbara),2,trip,,400,800,,Skip if we fly from Santa Barbara through Phoenix. An adult in every vehicle.
+"Flights to Los Cabos (SJD), round trip",10,person,,3500,6000,,"LAX direct or Santa Barbara via Phoenix, whichever is cheaper. Every flight leg needs 2 adults."
+Checked bags,10,person,,600,1000,,Round trip
+"Rental van, Mexican insurance, gas",7,day,,1000,1500,,"We drive, no hired driver. Must fit 10 people plus bags."
+Cabo Pulmo Beach Resort,30,room per night (5 rooms x 6 nights),82,2460,2460,https://www.google.com/search?q=Cabo+Pulmo+Beach+Resort,Real price: Google's December rate. Check May. Free breakfast listed.
+Food: lunch and dinner,70,person per day,,2100,3150,,Breakfast comes with the hotel
+Fish-count + snorkel boat rides,2,boat trip,,600,1200,,"Days 3 and 5. Same boat does the fish count, then a snorkel stop (if approved)."
+Snorkel gear rental (if approved),10,person,,200,400,,Snorkel from the beach on Days 2 and 6 instead of paying for tours
+Surf lesson (if approved),6,student,,480,720,,Day 4. Surf school brings its own instructors.
+Kayak and paddleboard rental,10,person,,200,400,,"Day 5. Rentals, not tours. Also the backup if snorkeling isn't approved."
+Waterfall trip near Santiago,10,person,,200,600,,Day 4. Entry fee.
+National park wristband or fee,10,person,,100,300,,Check whether it's charged per day
+Local guide,3,day,,450,900,,"Days 3, 4 and 5. Required for an international trip."
+Lifeguard for water time,4,day,,800,1600,,"Days 2, 3, 5 and 6. Required by the water rules."
+Medical Lead (EMT or nurse),7,day,,2100,4200,,Required: far from an ER
+Travel insurance,10,person,,500,1000,,
+Backup money (10%),1,trip,,1550,2600,,For surprises and price changes
+TOTAL,,,,17240,28830,,
+Per student (6 students; adults' costs split among them),,,,2873,4805,,
+Budget cap,,,,30000,30000,,"$5,000 per student"

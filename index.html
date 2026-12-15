@@ -330,7 +330,7 @@ th{font-size:14px;color:var(--mute);font-weight:600}
 </div>
 <div class="meter" role="img" aria-label="Estimated cost compared with the cap"><div class="hi" id="mhi"></div><div class="lo" id="mlo"></div></div>
 <div class="mlab"><span>Dark: low estimate. Light: high estimate. Full bar: $30,000 cap.</span><span>Adults' costs split among the 6 students</span></div>
-<p class="note" style="margin-top:14px">"Estimate" lines are rough guesses. "Real price" lines come from a real listing. Every line gets a real price and a source link in the <a href="https://claude.ai/artifact/5ue47Av8jweebBrFoziSk5">live budget sheet</a> before pitch day. If snorkeling and surfing are not approved, that money pays for the backup activities.</p>
+<p class="note" style="margin-top:14px">"Estimate" lines are rough guesses. "Real price" lines come from a real listing. Every line gets a real price and a source link in the <a href="https://github.com/teddy676767tuntung/cabo-pulmo-trip-hub/blob/main/budget.csv">full budget table</a> before pitch day. If snorkeling and surfing are not approved, that money pays for the backup activities.</p>
 <div class="scroll" style="margin-top:12px">
 <table class="stack">
 <thead><tr><th>Item</th><th>For</th><th class="num">Low</th><th class="num">High</th><th>Price</th></tr></thead>
@@ -368,7 +368,7 @@ th{font-size:14px;color:var(--mute);font-weight:600}
 <h3>Emergency</h3>
 <p><b>Emergency number in Mexico: 911.</b></p>
 <p>Nearest hospital: in San José del Cabo, about 1.5–2 hours away. <span class="open">Exact hospital, address and phone to confirm.</span> Check whether La Ribera has a clinic.</p>
-<p>Weak cell signal at Cabo Pulmo, so we carry a satellite messenger for emergencies and the nightly parent update.</p>
+<p>Weak cell signal at Cabo Pulmo, so the nightly parent update goes out over the hotel's Wi-Fi, and the hotel phone is the backup for emergencies.</p>
 <p>Missing student: follow the school's missing-student protocol. Police are called by minute 20 at the latest.</p>
 </div>
 </div>
@@ -466,7 +466,6 @@ const budget=[
  ['Local guide','3 days',450,900,0],
  ['Lifeguard for water time','4 days',800,1600,0],
  ['Medical Lead (EMT or nurse)','7 days',2100,4200,0],
- ['Satellite messenger','1 trip',50,150,0],
  ['Travel insurance','10 people',500,1000,0]
 ];
 let lo=budget.reduce((s,r)=>s+r[2],0),hi=budget.reduce((s,r)=>s+r[3],0);
@@ -484,11 +483,11 @@ document.getElementById('mhi').style.width=(hi/30000*100)+'%';
 const risks=[
  ['Heat illness or sunburn','Likely','Serious','Schedule hard activity before 10am or after 4–5pm, shade at midday, water checks every 2 hrs, Medical Lead on site'],
  ['Someone struggles in the water','Possible','Very serious','Swim test, vests, a guide in the water, lifeguard, 1 adult per 2 students in the water, one adult only watching'],
- ['Serious injury far from a hospital','Unlikely','Very serious','Medical Lead with no other duties, van always ready, hospital route planned, satellite messenger'],
+ ['Serious injury far from a hospital','Unlikely','Very serious','Medical Lead with no other duties, van always ready, hospital route planned, hotel phone'],
  ['Driving rural roads after dark','Possible','Serious','Short drives at night only (La Ribera), or a local driver who knows the road'],
  ['Student separated in town','Possible','Serious','Small groups with a guide, buddies, set area and meeting time, headcounts'],
  ['Flight delayed','Possible','Minor','If we land after 2pm, stay in San José del Cabo that night'],
- ['No signal for parent updates','Likely','Minor','Satellite messenger and the hotel phone'],
+ ['No signal for parent updates','Likely','Minor','Hotel Wi-Fi for updates, hotel phone as backup'],
  ['Slip or fall on the waterfall hike','Possible','Serious','Guide-led, proper shoes, no cliff jumping, wading only unless approved'],
  ['Lost passport','Unlikely','Serious','Trip Lead keeps copies of every passport and the U.S. consulate number']
 ];
