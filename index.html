@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cabo Pulmo Trip Hub</title>
+<meta name="claude:search" content="A one-page trip hub for a student expedition to a marine reserve in Baja California Sur, Mexico. It lays out the research question, the place, who is going, a day-by-day week schedule, activities, a budget against the cap, and the safety plan. Ocean blues with a coral accent, real photos of the village and beach, and a week-by-week schedule. Also a trip plan, field trip proposal or expedition itinerary.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: a student's expedition plan that has to win approval
+   IDEA a dive briefing board: deep-blue title band, then clear sections
+   PICTURE the real photos of Cabo Pulmo and the week schedule
+   COLOUR white ground, deep reef blue #0a4f6e dominant, turquoise #17a9a6 support, coral #ff5a3c accent
+   TYPE Archivo 800 titles + Archivo text
+   LAYOUT laptop: deep-blue title band, then full-width sections with two columns; phone: stack */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#071c26);--ink:light-dark(#0c2430,#e6f3f6);--sea:light-dark(#0a4f6e,#7fd0e6);--deep:#0a4f6e;--tq:light-dark(#17a9a6,#3fd1cc);--coral:light-dark(#e8462a,#ff7a5e);--soft:light-dark(#eaf5f7,#0e2c39);--line:light-dark(#cfe2e7,#1d4252);--mute:light-dark(#4a6470,#9dbac4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0 0 .4em}
+h2{font-size:clamp(28px,4vw,40px);color:var(--sea)}
+h3{font-size:19px;letter-spacing:-.01em}
+p{margin:0 0 .8em;max-width:68ch}
+a{color:var(--sea)}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.alt{background:var(--soft)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(20px,3vw,48px)}
+.panel{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:20px}
+.note{font-size:14px;color:var(--mute)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--mute);font-weight:600}
+.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 9px;border-radius:99px;background:var(--soft);color:var(--sea);white-space:nowrap}
+.tag.c{background:color-mix(in srgb,var(--coral) 15%,transparent);color:var(--coral)}
+.open{color:var(--mute);font-style:italic}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:14px}th,td{padding:7px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);font-weight:600;color:var(--mute);flex:none}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--deep);color:#fff}
+.nav{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px;padding:12px max(5vw,16px);background:var(--deep);border-bottom:1px solid #ffffff22}
+.nav a{color:#d6f2f6;text-decoration:none;white-space:nowrap}
+.nav a:hover{color:#fff;text-decoration:underline}
+@media(min-width:900px){.nav{position:sticky;top:0;z-index:5}}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end;padding:clamp(28px,4vw,56px) max(5vw,16px) clamp(28px,4vw,56px)}
+.hero h1{font-size:clamp(34px,5.4vw,58px);color:#fff;margin:0}
+.hero p{color:#cbe9ef;margin:.6em 0 0;font-size:17px}
+.facts{display:grid;grid-template-columns:repeat(2,auto);gap:6px 22px;font-size:15px;color:#cbe9ef}
+.facts b{color:#fff;display:block;font-size:22px;line-height:1.1;white-space:nowrap}
+@media(max-width:700px){.hero{grid-template-columns:1fr}}
+</style>
+<header class="top">
+<nav class="nav" aria-label="Sections">
+<a href="#question">Research question</a><a href="#place">The place</a><a href="#people">Who's going</a><a href="#week">Schedule</a><a href="#activities">Activities</a><a href="#budget">Budget</a><a href="#safety">Safety</a><a href="#experts">Experts</a><a href="#ailog">AI log</a>
+</nav>
+<div class="wrap hero">
+<div>
+<h1>Why did the fish come back to Cabo Pulmo?</h1>
+<p>Trip Hub for Brief 5 · designed by Teddy · Alpha High expedition hackathon</p>
+</div>
+<div class="facts">
+<div><b>May</b>when</div><div><b>6 nights</b>travel included</div>
+<div><b>6 + 4</b>students + adults</div><div><b>$30,000</b>budget cap</div>
+</div>
+</div>
+
+</header>
+
+<style>
+.q{font-size:clamp(22px,2.6vw,30px);font-weight:800;line-height:1.15;color:var(--ink);margin-bottom:.6em;max-width:30ch}
+.big{font-size:clamp(48px,7vw,80px);font-weight:800;color:var(--coral);line-height:1}
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px;margin-top:20px}
+</style>
+<section id="question" class="band">
+<div class="wrap">
+<h2>Research question</h2>
+<div class="two">
+<div>
+<p class="q">Why did the fish come back to Cabo Pulmo, and could it work on the Santa Barbara coast?</p>
+<p>Cabo Pulmo became a national park in 1995, and fishing stopped on its reef. Within about 15 years it went from an overfished reef to one of the healthiest in the region. This trip finds out why, by seeing the reef, collecting our own fish counts and hearing from the people who made it happen. Then we compare it with a no-take reserve in the Channel Islands, right off our own coast.</p>
+<h3>Data we'll collect</h3>
+<p>Two boat surveys (Day 3 and Day 5) at the same 2 sites, 7–9am. We count and identify fish from the boat through a glass-bottom panel or a camera lowered over the side, and photograph each count. If snorkeling is approved, we add notes from the water.</p>
+</div>
+<div class="panel">
+<div class="big">≈ 460%</div>
+<p><b>Increase in fish biomass at Cabo Pulmo between 1999 and 2009</b>, with groupers, jacks and sharks returning.</p>
+<p class="note">Source: Aburto-Oropeza et al., 2011, <i>PLoS ONE</i>, "Recovery of the ecosystem of Cabo Pulmo." To verify: find the paper and confirm the exact figure before pitch day.</p>
+</div>
+</div>
+
+<h3 style="margin-top:32px">Cabo Pulmo vs. the Channel Islands</h3>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th></th><th>Cabo Pulmo National Park</th><th>Scorpion State Marine Reserve (Santa Cruz Island)</th></tr></thead>
+<tbody>
+<tr><td data-l=""><b>Protected since</b></td><td data-l="Cabo Pulmo">1995</td><td data-l="Channel Islands">2003 (state), federal waters added about 2006–07</td></tr>
+<tr><td data-l=""><b>Ecosystem</b></td><td data-l="Cabo Pulmo">Warm-water coral reef</td><td data-l="Channel Islands">Cold-water kelp forest</td></tr>
+<tr><td data-l=""><b>Who pushed for it</b></td><td data-l="Cabo Pulmo">Local fishing families</td><td data-l="Channel Islands">State agencies, after a long public process</td></tr>
+<tr><td data-l=""><b>Who enforces it</b></td><td data-l="Cabo Pulmo">Mostly the community, plus the park agency (CONANP)</td><td data-l="Channel Islands">Wardens from CA Fish and Wildlife, National Park Service, NOAA</td></tr>
+<tr><td data-l=""><b>How people earn a living</b></td><td data-l="Cabo Pulmo">Switched from fishing to eco-tourism</td><td data-l="Channel Islands">Big commercial and sport fishing industry nearby</td></tr>
+<tr><td data-l=""><b>Results</b></td><td data-l="Cabo Pulmo">Fish biomass up about 460% (1999–2009)</td><td data-l="Channel Islands">Bigger, more plentiful lobster, sheephead and kelp bass inside reserves</td></tr>
+</tbody>
+</table>
+</div>
+<p class="note">All comparison facts are to be checked against sources before pitch day.</p>
+
+<h3 style="margin-top:28px">What may have made it work (what we're testing)</h3>
+<div class="why">
+<div class="panel"><h3>Local buy-in</h3><p>The people who used to fish wanted the reserve.</p></div>
+<div class="panel"><h3>Full protection</h3><p>No fishing at all, for a long time.</p></div>
+<div class="panel"><h3>A new way to earn</h3><p>Tourism replaced fishing, so protecting the reef paid.</p></div>
+<div class="panel"><h3>Watchers on site</h3><p>The community keeps an eye on the reef every day.</p></div>
+</div>
+<h3 style="margin-top:32px">How we'll find the answer</h3>
+<div class="two">
+<div class="panel">
+<h3>Before the trip</h3>
+<ol>
+<li>Read the main study of Cabo Pulmo's recovery (Aburto-Oropeza et al., 2011) and pull out what changed and when.</li>
+<li>Look up the rules of one Channel Islands reserve (Scorpion) and the protected areas off Santa Barbara (Campus Point, Naples).</li>
+<li>Email the park office and a Cabo Pulmo community group to set up a talk during the trip.</li>
+<li>Pick 2 survey sites and a fish-ID card of the species to count, especially big predators like groupers and jacks.</li>
+</ol>
+</div>
+<div class="panel">
+<h3>On the trip</h3>
+<ol>
+<li><b>Fish counts, Day 3 and Day 5:</b> same 2 sites, same time, 7–9am from the boat. Count and photograph each species.</li>
+<li><b>Snorkel sites (if approved):</b> photos and notes on what we see up close.</li>
+<li><b>Talk to people:</b> a ranger and a local who remembers the fishing days. Ask why the reserve worked and how they keep poachers out.</li>
+</ol>
+<h3>After the trip</h3>
+<ol>
+<li>Compare our counts with the published numbers and with Channel Islands data.</li>
+<li>Check each of the four possible reasons above against what we saw and heard.</li>
+<li>Write one recommendation for the Santa Barbara coast and share it with the school.</li>
+</ol>
+</div>
+</div>
+</div>
+</section>
+
+<style>
+.route{display:flex;flex-wrap:wrap;align-items:center;gap:0;margin:20px 0 8px;list-style:none;padding:0}
+.route li{display:flex;align-items:center}
+.stop{background:var(--bg);border:2px solid var(--sea);border-radius:10px;padding:10px 14px;font-weight:600;line-height:1.2}
+.stop small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.stop.end{background:var(--deep);color:#fff;border-color:var(--deep)}
+.stop.end small{color:#cbe9ef}
+.leg{width:44px;height:2px;background:var(--sea);margin:0 4px;position:relative}
+.leg span{position:absolute;top:-22px;left:50%;transform:translateX(-50%);font-size:13px;color:var(--mute);white-space:nowrap}
+@media(max-width:600px){.route{flex-direction:column;align-items:flex-start}.route li{flex-direction:column;align-items:flex-start}.leg{width:2px;height:26px;margin:4px 0 4px 20px}.leg span{top:4px;left:12px;transform:none}}
+</style>
+<section id="place" class="band alt">
+<div class="wrap">
+<h2>The place: Cabo Pulmo, Baja California Sur, Mexico</h2>
+<div class="two">
+<div>
+<p>Cabo Pulmo is a tiny village on the East Cape of Baja California Sur, Mexico, at about <span style="white-space:nowrap">23.4°N 109.4°W</span>. It's about 1.5–2 hours up the coast from the Los Cabos airport. The town has a few small hotels, restaurants and dive shops, mostly dirt roads, and weak or no cell signal. There's no hospital.</p>
+<p>The park protects one of the few living hard-coral reefs on the Pacific side of North America.</p>
+</div>
+<div>
+<h3>Nearby towns</h3>
+<table>
+<tbody>
+<tr><td><b>La Ribera</b></td><td>about 30–40 min</td><td>Groceries, gas, taco stands. Supply stop.</td></tr>
+<tr><td><b>Los Barriles</b></td><td>about 1 hr</td><td>Bigger town, restaurants, shops, beach</td></tr>
+<tr><td><b>San José del Cabo</b></td><td>about 1.5–2 hrs</td><td>Airport, hospitals, historic downtown</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<style>
+.photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:24px}
+.photos figure{margin:0}
+.photos img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:10px;display:block}
+.photos figcaption{font-size:14px;margin-top:6px}
+.photos figcaption small{display:block;color:var(--mute);font-size:13px}
+@media(max-width:700px){.photos{grid-template-columns:1fr}}
+.stays{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin-top:12px}
+.stay h3{margin-bottom:4px}
+.stay .meta{font-size:14px;color:var(--mute);margin-bottom:8px}
+.stay.pick{border-color:var(--coral);border-width:2px}
+</style>
+<div class="photos">
+<figure><img src="beach.jpg" alt="Sandy beach at Cabo Pulmo with turquoise water and a rocky point" loading="lazy"><figcaption>The beach at Cabo Pulmo<small>Photo: John Markos O'Neill, <a href="https://commons.wikimedia.org/wiki/File:Cabo_Pulmo.jpg">Wikimedia Commons</a>, CC BY-SA 2.0</small></figcaption></figure>
+<figure><img src="sunrise.jpg" alt="Sunrise over the sea from the beach at Cabo Pulmo" loading="lazy"><figcaption>Sunrise over the Sea of Cortez, from Cabo Pulmo<small>Photo: Peter P., <a href="https://commons.wikimedia.org/wiki/File:Cabo_Pulmo_-_Lever_de_Soleil_sur_la_mer_-_1.jpg">Wikimedia Commons</a>, CC BY-SA 4.0</small></figcaption></figure>
+<figure><img src="town.jpg" alt="Sandy main street of Cabo Pulmo village with palm trees and boats" loading="lazy"><figcaption>The village: sand streets, palms and dive boats<small>Photo: Peter P., <a href="https://commons.wikimedia.org/wiki/File:Cabo_Pulmo_-_Place_principale_-_1.jpg">Wikimedia Commons</a>, CC BY-SA 4.0</small></figcaption></figure>
+</div>
+
+<h3 style="margin-top:32px" id="stay">Where we could stay in Cabo Pulmo</h3>
+<p class="note">Ratings and prices from Google's hotel listings on December 9, 2026: per room per night, for December dates. May prices will differ, so check them for our dates and group size.</p>
+<div class="stays">
+<div class="panel stay pick"><h3>Cabo Pulmo Beach Resort</h3><div class="meta">4.5 stars (314 reviews) · from about $82</div><p>Studios and villas near the beach, outdoor pool, restaurant and bar, its own dive center, Wi-Fi. Biggest place in town, so the best bet for fitting our whole group. <b>Top pick.</b></p><a href="https://www.google.com/search?q=Cabo+Pulmo+Beach+Resort">See photos and rooms</a></div>
+<div class="panel stay"><h3>El Encanto del Cabo Pulmo</h3><div class="meta">4.7 stars (32 reviews)</div><p>Family-run, with rooms or a whole house to rent, air conditioning, Wi-Fi, good views. A whole house could keep the group together.</p><a href="https://www.google.com/search?q=El+Encanto+del+Cabo+Pulmo">See photos and rooms</a></div>
+<div class="panel stay"><h3>Costa Coral Cabo Pulmo</h3><div class="meta">4.7 stars (26 reviews) · about $100</div><p>Rooms with diving and food on site, air conditioning, Wi-Fi, laundry.</p><a href="https://www.google.com/search?q=Costa+Coral+Cabo+Pulmo">See photos and rooms</a></div>
+<div class="panel stay"><h3>Bungalows Cabo Pulmo</h3><div class="meta">4.5 stars (93 reviews)</div><p>Simple bungalows in the middle of the village, steps from the beach.</p><a href="https://www.google.com/search?q=Bungalows+Cabo+Pulmo">See photos and rooms</a></div>
+<div class="panel stay"><h3>Cabañas Alicia's</h3><div class="meta">4.6 stars (73 reviews) · about $40</div><p>Budget, family-run cabins a short walk from the beach, with patios and hammocks.</p><a href="https://www.google.com/search?q=Caba%C3%B1as+Alicia+Cabo+Pulmo">See photos and rooms</a></div>
+</div>
+<p class="note">Things to ask any hotel: can we get one bed per student with boys' and girls' rooms near the adults? Is there a pool lifeguard? Does the power, water and Wi-Fi work reliably?</p>
+
+<h3 style="margin-top:32px">Getting there</h3>
+<ol class="route" aria-label="Route from Santa Barbara to Cabo Pulmo">
+<li><div class="stop">Santa Barbara<small>Alpha High</small></div><div class="leg"><span>flight or van</span></div></li>
+<li><div class="stop">Phoenix or LAX<small>connect, or fly direct</small></div><div class="leg"><span>about 2–2.5 hrs</span></div></li>
+<li><div class="stop">Los Cabos (SJD)<small>customs, van pickup</small></div><div class="leg"><span>about 1.5 hrs</span></div></li>
+<li><div class="stop">La Ribera<small>supply stop</small></div><div class="leg"><span>30–40 min</span></div></li>
+<li><div class="stop end">Cabo Pulmo<small>6 nights</small></div></li>
+</ol>
+<p class="note">Route still to decide: Santa Barbara to Phoenix to Cabo (probably a little shorter, no early drive) or van to LAX plus a direct flight (only one flight, less risk). All drive and flight times are estimates to check on a map and flight site.</p>
+</div>
+</section>
+
+<style>
+.ppl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:16px}
+.ppl .panel h3{color:var(--sea)}
+</style>
+<section id="people" class="band">
+<div class="wrap">
+<h2>Who's going: 6 students, at least 4 adults</h2>
+<div class="ppl">
+<div class="panel"><h3>6 students</h3><p>4 boys and 2 girls. One bed per student, rooms by gender, assigned before we arrive.</p></div>
+<div class="panel"><h3>Trip Lead</h3><p>In charge of the whole trip and can pause or cancel anything. Not a group guide. Name to be confirmed.</p></div>
+<div class="panel"><h3>2 guides</h3><p>One male, one female, since overnight trips need an adult of each gender. Names to be confirmed.</p></div>
+<div class="panel"><h3>Medical Lead</h3><p>A contracted EMT or nurse with no other job, required because Cabo Pulmo is far from an ER.</p></div>
+</div>
+<p class="note" style="margin-top:12px">If the school counts this as an "outdoor" trip, the rules need 2 adults of each gender, so 5–6 adults. Asking the teacher.</p>
+</div>
+</section>
+
+<style>
+.days{display:grid;gap:14px}
+.day{display:grid;grid-template-columns:130px minmax(0,1fr);gap:16px;border-top:3px solid var(--sea);padding-top:12px}
+.day .d{font-weight:800;font-size:22px;line-height:1.1;color:var(--sea)}
+.day .d small{display:block;font-size:14px;font-weight:600;color:var(--mute)}
+.slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.slot{background:var(--soft);border-radius:8px;padding:10px 12px}
+.slot b{display:block;font-size:13px;color:var(--mute);font-weight:600}
+.fish .d{color:var(--coral)}.fish{border-top-color:var(--coral)}
+@media(max-width:900px){.day{grid-template-columns:1fr;gap:8px}.slots{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.slots{grid-template-columns:1fr}}
+.d1{margin-top:28px}
+.d1 ol{list-style:none;padding:0;margin:0;display:grid;gap:0}
+.d1 li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:14px;padding:8px 0;border-bottom:1px solid var(--line)}
+.d1 time{font-weight:800;font-size:18px;color:var(--sea);white-space:nowrap}
+@media(max-width:480px){.d1 li{grid-template-columns:84px minmax(0,1fr)}.d1 time{font-size:16px}}
+</style>
+<section id="week" class="band alt">
+<div class="wrap">
+<h2>The week</h2>
+<p>Water every day, a waterfall, surfing, kayak races and tacos in town. The two fish counts are short boat rides that end with a snorkel on the reef, and they are the only early mornings. Two free mornings to sleep in. Ocean time happens in the late afternoon because hard activity is off from noon to 4pm in the heat. Water activities marked "if approved" depend on the exception request below, and each has a backup.</p><p class="note">Free mornings: sleep in, breakfast, beach, games or hanging out, with a guide around. School rules cap unplanned idle time, so the options are written into the plan.</p>
+<div class="days" id="days"></div>
+
+<div class="d1 two">
+<div>
+<h3>Day 1 in detail: travel day</h3>
+<p class="note">Times assume the LAX direct flight. They shift with the flight we book.</p>
+<ol>
+<li><time>4:45am</time><span>Meet at school. Health check, medicines to the Trip Lead (EpiPens and inhalers stay with students), headcount.</span></li>
+<li><time>5:15am</time><span>Vans leave for LAX, an adult in every van.</span></li>
+<li><time>7:30am</time><span>LAX: headcount, bags, security, headcount at the gate.</span></li>
+<li><time>10:00am</time><span>Direct flight to Los Cabos, about 2.5 hrs.</span></li>
+<li><time>1:00pm</time><span>Land, passports and customs, bags, headcount.</span></li>
+<li><time>2:00pm</time><span>Van north with AC and water.</span></li>
+<li><time>3:30pm</time><span>Supply stop in La Ribera: snacks, water. Buddies stay together.</span></li>
+<li><time>4:30pm</time><span>Arrive in Cabo Pulmo, check in to pre-assigned rooms.</span></li>
+<li><time>5:30pm</time><span>Opening briefing.</span></li>
+<li><time>6:00pm</time><span>Chill on the beach, sand only tonight.</span></li>
+<li><time>7:00pm</time><span>Group dinner. Parent update sent by 8pm with a photo of every student.</span></li>
+<li><time>10:00pm</time><span>Lights out: room check with a knock and headcount.</span></li>
+</ol>
+</div>
+<div>
+<h3>Opening briefing covers</h3>
+<ul>
+<li>The week's schedule and the hotel's boundaries</li>
+<li>The waist-deep beach rule</li>
+<li>"If you feel sick, or want to call home or go home, tell us. You won't lose anything for it."</li>
+<li>"If you're ever somewhere you shouldn't be, call a guide. You won't be in trouble for calling."</li>
+</ul>
+<h3>Carry-on for every student</h3>
+<p>Passport, medicines, water bottle, sunscreen, wide-brim hat, a snack, phone charger.</p>
+<h3>If the flight lands after 2pm</h3>
+<p>We stay the night in San José del Cabo and drive to Cabo Pulmo the next morning.</p>
+</div>
+</div>
+</div>
+</section>
+
+<style>
+.acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}
+.acts ul{margin:0;padding-left:1.1em}
+.acts li{margin-bottom:6px}
+</style>
+<section id="activities" class="band">
+<div class="wrap">
+<h2>Activities</h2>
+<div class="acts">
+<div class="panel"><h3>In the plan</h3><ul><li>Snorkeling the reef from the fish-count boat (Days 3 and 5, if approved)</li><li>Snorkeling from the beach (Days 2 and 6, if approved)</li><li>Waterfall trip near Santiago (Day 4)</li><li>Surf lesson (Day 4, if approved)</li><li>Kayak and paddleboard races (Day 5)</li><li>Tacos in town (Day 4)</li><li>Pool party, beach volleyball and soccer, movie and game night</li><li>Two free mornings and chill time every afternoon</li></ul></div>
+<div class="panel"><h3>How we kept it cheap</h3><ul><li>Snorkel from the fish-count boats instead of booking separate snorkel tours</li><li>Rent snorkel gear, kayaks and paddleboards instead of paying for guided tours</li><li>Rent a van and drive it ourselves instead of hiring a driver</li><li>Free breakfast at the hotel, so we only pay for lunch and dinner</li><li>A local guide only on the 3 days we need one</li><li>A well-rated hotel at about $82 a room</li></ul><p class="note">Safety costs stay: the Medical Lead, lifeguard and travel insurance.</p></div>
+<div class="panel" style="border-color:var(--coral)"><h3>Water exception request</h3><p>The school rules ban anything underwater. We're asking leadership to approve opt-in snorkeling, swimming and a surf lesson with:</p><ul><li>Parent permission form, opt-in only</li><li>Swim test on Day 2 before anyone goes in</li><li>Certified snorkel operator and surf school, with their own instructors</li><li>Flotation vests for snorkeling, soft boards and impact vests for surfing</li><li>A lifeguard on the water and 1 adult for every 2 students in the water</li><li>Calm, shallow sites only; called off for wind, big waves or poor visibility</li><li>Students who opt out get the backup activity with their own adult</li></ul></div>
+</div>
+</div>
+</section>
+
+<style>
+.meter{margin:18px 0 6px;height:34px;background:var(--soft);border-radius:8px;position:relative;overflow:hidden}
+.meter .lo{position:absolute;inset:0 auto 0 0;background:var(--tq)}
+.meter .hi{position:absolute;inset:0 auto 0 0;background:color-mix(in srgb,var(--tq) 40%,transparent)}
+.mlab{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mute)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px;margin-bottom:8px}
+.kpis div{font-size:14px;color:var(--mute)}
+.kpis b{display:block;font-size:clamp(24px,3vw,32px);color:var(--ink);line-height:1.1;white-space:nowrap}
+</style>
+<section id="budget" class="band alt">
+<div class="wrap">
+<h2>Budget: good value, under the $30,000 cap</h2>
+<div class="kpis">
+<div><b>$30,000</b>cap for the trip</div>
+<div><b>$5,000</b>cap per student</div>
+<div><b id="klo"></b>rough low estimate</div>
+<div><b id="khi"></b>rough high estimate</div>
+</div>
+<div class="meter" role="img" aria-label="Estimated cost compared with the cap"><div class="hi" id="mhi"></div><div class="lo" id="mlo"></div></div>
+<div class="mlab"><span>Dark: low estimate. Light: high estimate. Full bar: $30,000 cap.</span><span>Adults' costs split among the 6 students</span></div>
+<p class="note" style="margin-top:14px">"Estimate" lines are rough guesses. "Real price" lines come from a real listing. Every line gets a real price and a source link in the <a href="https://claude.ai/artifact/5ue47Av8jweebBrFoziSk5">live budget sheet</a> before pitch day. If snorkeling and surfing are not approved, that money pays for the backup activities.</p>
+<div class="scroll" style="margin-top:12px">
+<table class="stack">
+<thead><tr><th>Item</th><th>For</th><th class="num">Low</th><th class="num">High</th><th>Price</th></tr></thead>
+<tbody id="brows"></tbody>
+</table>
+</div>
+</div>
+</section>
+
+<style>
+.risk td:nth-child(2),.risk td:nth-child(3){white-space:nowrap}
+.lvl{font-weight:600}
+.hiR{color:var(--coral)}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:20px}
+.rules ul{margin:0;padding-left:1.1em}
+</style>
+<section id="safety" class="band">
+<div class="wrap">
+<h2>Safety plan</h2>
+<div class="two">
+<div class="panel">
+<h3>Does this trip need expertise Alpha doesn't have on staff?</h3>
+<p><b>Yes.</b> International trip, open water, far from an ER, May heat.</p>
+<table>
+<tbody>
+<tr><td>Local partner or guide</td><td class="open">not yet named</td></tr>
+<tr><td>Boat operator with youth water experience</td><td class="open">not yet named</td></tr>
+<tr><td>Certified lifeguard for water time</td><td class="open">not yet named</td></tr>
+<tr><td>Medical Lead (EMT or nurse)</td><td class="open">not yet named</td></tr>
+<tr><td>Date experts joined the planning</td><td class="open">to fill in</td></tr>
+</tbody>
+</table>
+</div>
+<div class="panel">
+<h3>Emergency</h3>
+<p><b>Emergency number in Mexico: 911.</b></p>
+<p>Nearest hospital: in San José del Cabo, about 1.5–2 hours away. <span class="open">Exact hospital, address and phone to confirm.</span> Check whether La Ribera has a clinic.</p>
+<p>Weak cell signal at Cabo Pulmo, so we carry a satellite messenger for emergencies and the nightly parent update.</p>
+<p>Missing student: follow the school's missing-student protocol. Police are called by minute 20 at the latest.</p>
+</div>
+</div>
+<h3 style="margin-top:28px">Risks</h3>
+<div class="scroll">
+<table class="stack risk">
+<thead><tr><th>What could go wrong</th><th>How likely</th><th>How bad</th><th>What we do</th></tr></thead>
+<tbody id="risks"></tbody>
+</table>
+</div>
+<div class="rules">
+<div class="panel"><h3>Water rules</h3><ul><li>Life jackets on past waist depth</li><li>3 adults at any water activity, one only watching the water, rotated every 20 min</li><li>Snorkeling, swimming and surfing only if leadership approves the exception</li><li>Boats off the water before dusk</li></ul></div>
+<div class="panel"><h3>Heat and sun</h3><ul><li>Hard activity only before 10am or after 4–5pm</li><li>Forecast heat index under 95°F for every outdoor hour</li><li>Hat, long sleeves, water bottle; sunscreen every 90 min</li><li>Hydration check at wake-up and every 2 hours</li></ul></div>
+<div class="panel"><h3>Every day</h3><ul><li>Headcount by name at every transition</li><li>Buddy system, in town especially</li><li>Parent update by 8pm with a photo of each student</li><li>Room check at 10pm lights out</li></ul></div>
+</div>
+</div>
+</section>
+
+<section id="experts" class="band alt">
+<div class="wrap">
+<h2>Expert map</h2>
+<p>Organizations and researchers working on this problem, to contact for the trip or the pitch.</p>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Who</th><th>Why they matter</th></tr></thead>
+<tbody>
+<tr><td data-l="Who"><b>Octavio Aburto-Oropeza</b>, Scripps Institution of Oceanography</td><td data-l="Why">Led the main study of Cabo Pulmo's recovery (2011)</td></tr>
+<tr><td data-l="Who"><b>Cabo Pulmo National Park office (CONANP)</b></td><td data-l="Why">Runs the park, sets the rules and fees</td></tr>
+<tr><td data-l="Who"><b>Cabo Pulmo community</b></td><td data-l="Why">The families who pushed for the reserve and protect it</td></tr>
+<tr><td data-l="Who"><b>Channel Islands National Marine Sanctuary (NOAA)</b></td><td data-l="Why">Manages the waters around the Channel Islands</td></tr>
+<tr><td data-l="Who"><b>PISCO at UC Santa Barbara</b></td><td data-l="Why">Monitors fish inside and outside the Channel Islands reserves</td></tr>
+<tr><td data-l="Who"><b>Santa Barbara Channelkeeper</b></td><td data-l="Why">Local group working on our coast's ocean health</td></tr>
+</tbody>
+</table>
+</div>
+<p class="note">Check each one is real and add a link before pitch day.</p>
+</div>
+</section>
+
+<section id="ailog" class="band">
+<div class="wrap two">
+<div>
+<h2>AI log</h2>
+<p>I used Claude as my research team. I made the decisions. Two times it got things wrong, and how I caught them:</p>
+<ol>
+<li><b>Diving and snorkeling in the first draft.</b> The school safety rules ban anything underwater, so I took them out and made snorkeling an exception request instead.</li>
+<li><b>Only 2 guides.</b> The deck assumed 8 people. The safety rules need a Trip Lead, a male and a female guide, and a Medical Lead, so it's at least 4 adults.</li>
+</ol>
+</div>
+<div class="panel">
+<h3>My signature</h3>
+<p class="open">Teddy picks one thing that makes this trip his: a moment nobody will forget, or how we share what we found with the school.</p>
+</div>
+</div>
+</section>
+
+<style>
+footer{background:var(--deep);color:#cbe9ef;font-size:14px}
+footer a{color:#fff}
+</style>
+<footer class="band">
+<div class="wrap">
+<p>Cabo Pulmo Trip Hub · Brief 5 · Alpha High expedition hackathon · pitch to school leadership next Tuesday.</p>
+<p>Facts marked "to verify" or "estimate" still need a real source.</p>
+</div>
+</footer>
+
+<script>
+{
+const days=[
+ {d:'Day 1',t:'Travel',m:'Fly to Los Cabos',a:'Van up the coast, snack stop in La Ribera',l:'Check in, straight to the beach',n:'Opening briefing, dinner'},
+ {d:'Day 2',t:'Beach day',m:'Free morning',a:'Chill time, pool',l:'Snorkel from the beach with a guide (if approved). Backup: swim and beach time',n:'Pool party at the resort'},
+ {d:'Day 3',t:'Reef day',f:1,m:'7–9am fish count by boat, then snorkel the reef from the same boat (if approved)',a:'Chill time, nap',l:'Beach volleyball and soccer, swim',n:'Dinner with a local who remembers the fishing days'},
+ {d:'Day 4',t:'Adventure day',m:'Waterfall trip near Santiago, 7:30am–noon',a:'Chill time',l:'Surf lesson (if approved). Backup: paddleboarding',n:'Tacos in town, back around 8:30'},
+ {d:'Day 5',t:'Reef day 2',f:1,m:'7–9am second fish count by boat, then snorkel (if approved)',a:'Chill time',l:'Kayak and paddleboard rentals: race, explore the coast',n:'Movie and game night'},
+ {d:'Day 6',t:'Last beach day',m:'Free morning',a:'Chill time, pack',l:'Last snorkel from the beach (if approved), or a final swim',n:'Farewell dinner'},
+ {d:'Day 7',t:'Home',m:'Leave around 7am for the airport',a:'Fly home',l:'Land, van back to school',n:'Home'}
+];
+const sl=(k,v)=>`<div class="slot"><b>${k}</b>${v?v:'<span class="open">Open: pick from the activity shortlist</span>'}</div>`;
+document.getElementById('days').innerHTML=days.map(x=>`<div class="day${x.f?' fish':''}"><div class="d">${x.d}<small>${x.t}</small></div><div class="slots">${sl('Morning',x.m)}${sl('Midday, noon–4pm',x.a)}${sl('Late afternoon, 4–7pm',x.l)}${sl('Night',x.n)}</div></div>`).join('');
+
+const budget=[
+ ['Van to LAX and back','2 trips',400,800,0],
+ ['Flights to Los Cabos, round trip','10 people',3500,6000,0],
+ ['Checked bags','10 people',600,1000,0],
+ ['Rental van, insurance, gas','7 days',1000,1500,0],
+ ['Cabo Pulmo Beach Resort','5 rooms x 6 nights at $82',2460,2460,1],
+ ['Food: lunch and dinner (breakfast comes with the hotel)','10 people, 7 days',2100,3150,0],
+ ['Fish-count + snorkel boat rides','2 trips',600,1200,0],
+ ['Snorkel gear rental (if approved)','10 people',200,400,0],
+ ['Surf lesson (if approved)','6 students',480,720,0],
+ ['Kayak and paddleboard rental','10 people',200,400,0],
+ ['Waterfall trip near Santiago','10 people',200,600,0],
+ ['National park wristband or fee','10 people',100,300,0],
+ ['Local guide','3 days',450,900,0],
+ ['Lifeguard for water time','4 days',800,1600,0],
+ ['Medical Lead (EMT or nurse)','7 days',2100,4200,0],
+ ['Satellite messenger','1 trip',50,150,0],
+ ['Travel insurance','10 people',500,1000,0]
+];
+let lo=budget.reduce((s,r)=>s+r[2],0),hi=budget.reduce((s,r)=>s+r[3],0);
+const blo=Math.round(lo*.1/50)*50,bhi=Math.round(hi*.1/50)*50;
+budget.push(['Backup money (10%)','for surprises',blo,bhi,0]);
+lo+=blo;hi+=bhi;
+const $=n=>'$'+n.toLocaleString('en-US');
+const per=n=>$(Math.round(n/6/10)*10);
+document.getElementById('brows').innerHTML=budget.map(r=>`<tr><td data-l="Item">${r[0]}</td><td data-l="For">${r[1]}</td><td class="num" data-l="Low">${$(r[2])}</td><td class="num" data-l="High">${$(r[3])}</td><td data-l="Price">${r[4]?'<span class="tag c">Real price</span>':'<span class="tag">Estimate</span>'}</td></tr>`).join('')+`<tr><td data-l=""><b>Total</b></td><td data-l=""></td><td class="num" data-l="Low"><b>${$(lo)}</b></td><td class="num" data-l="High"><b>${$(hi)}</b></td><td data-l=""></td></tr><tr><td data-l=""><b>Per student</b></td><td data-l="">6 students</td><td class="num" data-l="Low"><b>${per(lo)}</b></td><td class="num" data-l="High"><b>${per(hi)}</b></td><td data-l=""></td></tr>`;
+document.getElementById('klo').textContent=$(lo);
+document.getElementById('khi').textContent=$(hi);
+document.getElementById('mlo').style.width=(lo/30000*100)+'%';
+document.getElementById('mhi').style.width=(hi/30000*100)+'%';
+
+const risks=[
+ ['Heat illness or sunburn','Likely','Serious','Schedule hard activity before 10am or after 4–5pm, shade at midday, water checks every 2 hrs, Medical Lead on site'],
+ ['Someone struggles in the water','Possible','Very serious','Swim test, vests, a guide in the water, lifeguard, 1 adult per 2 students in the water, one adult only watching'],
+ ['Serious injury far from a hospital','Unlikely','Very serious','Medical Lead with no other duties, van always ready, hospital route planned, satellite messenger'],
+ ['Driving rural roads after dark','Possible','Serious','Short drives at night only (La Ribera), or a local driver who knows the road'],
+ ['Student separated in town','Possible','Serious','Small groups with a guide, buddies, set area and meeting time, headcounts'],
+ ['Flight delayed','Possible','Minor','If we land after 2pm, stay in San José del Cabo that night'],
+ ['No signal for parent updates','Likely','Minor','Satellite messenger and the hotel phone'],
+ ['Slip or fall on the waterfall hike','Possible','Serious','Guide-led, proper shoes, no cliff jumping, wading only unless approved'],
+ ['Lost passport','Unlikely','Serious','Trip Lead keeps copies of every passport and the U.S. consulate number']
+];
+const cls=v=>/Very serious|Likely/.test(v)?'lvl hiR':'lvl';
+document.getElementById('risks').innerHTML=risks.map(r=>`<tr><td data-l="Risk">${r[0]}</td><td data-l="Likely?" class="${cls(r[1])}">${r[1]}</td><td data-l="How bad" class="${cls(r[2])}">${r[2]}</td><td data-l="Plan">${r[3]}</td></tr>`).join('');
+
+
+}
+</script>
+</body>
+</html>
